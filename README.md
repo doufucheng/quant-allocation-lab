@@ -6,7 +6,7 @@
 
 8+ years of live buy-side development · PKU M.Eng. CS · Python/pandas
 
-![Python](https://img.shields.io/badge/Python-3.11-blue) ![Models](https://img.shields.io/badge/Models-16-orange) ![License](https://img.shields.io/badge/License-MIT-green)
+![Python](https://img.shields.io/badge/Python-3.11-blue) ![Models](https://img.shields.io/badge/Models-22-orange) ![License](https://img.shields.io/badge/License-MIT-green)
 
 </div>
 
@@ -15,6 +15,19 @@
 # Block 1 · Asset Allocation
 
 Tactical momentum overlay vs fixed all-weather weights (30Y CGB 30% / gold 15% / 10Y CGB 10% / equity styles 25% / commodities 25%), ETF universe, monthly rebalance.
+
+**New (Nov 2026): modular leg architecture** — the allocation layer is refactored into one-file-per-model legs sharing a common data layer (`allocation/common.py`), mirroring how timing models are organized:
+
+| Leg | Signal | Behavior |
+|---|---|---|
+| `momentum` | 6M Sharpe > 0 | Hold asset when risk-adjusted momentum positive |
+| `canary` | MSCI-EM + 30Y bond 6M return score (0/1/2) | Risk assets full / half / zero; bonds unmodulated |
+| `dual_momentum` | 6M Sharpe top-2 & > 0 | Concentrated two-asset book |
+| `econ_cycle` | 6-stage cycle mapping | Stage-driven asset switches |
+| `us_rate_inflation` | US 10Y Z-score × CPI regime | Style tilts by rate/inflation regime |
+| `valuation` | Equity-bond spread Z-score | Risk-on/off gating at ±1.2σ |
+
+Plus two benchmarks: fixed-weight (all-weather) and risk-parity. Legs verified tick-for-tick against the single-file reference implementations; the modular pack reproduces their monthly returns exactly.
 
 ### Annual Returns
 
