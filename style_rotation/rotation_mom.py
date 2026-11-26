@@ -49,7 +49,7 @@ rotation_alpha 归因中四腿月收益一阶自相关 -0.11~-0.36 一致）、1
              超额+0.57%→+4.49%、换手31.8%→7.9%（代码仅保留12月版，
              敏感性结论见上表）
 
-Author: Fucheng Dou
+Author: anonymous quant PM
 日期：2026-08-31
 """
 

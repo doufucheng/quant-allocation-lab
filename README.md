@@ -137,4 +137,4 @@ Supporting single-asset timing models, each self-contained with methodology, bac
 
 ## Author
 
-**Fucheng Dou** — fund manager (index & multi-asset), 9 years buy-side. PKU M.Eng. CS + B.Sc. Physics.
+**About the author** — fund manager (index & multi-asset) at a Chinese public mutual fund company, 9 years buy-side. PKU M.Eng. CS + B.Sc. Physics.

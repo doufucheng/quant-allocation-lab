@@ -42,7 +42,7 @@
 ============================================================
   2026-08-31 初始版本（依据 style_rotation_research.md 第四节落地要素）
 
-Author: Fucheng Dou
+Author: anonymous quant PM
 日期：2026-08-31
 """
 

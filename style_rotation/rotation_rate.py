@@ -87,7 +87,7 @@ E:\\Data\\allocation_data\\rotation_rate\\us_10y_treasury_rate.csv）：
             回测起点 2005 → 2014（负超额集中在前沪港通时代，
             美债→A股风格传导 2014 年起才稳定成立）
 
-Author: Fucheng Dou
+Author: anonymous quant PM
 日期：2026年3月 / 2026-08-29重构
 """
 

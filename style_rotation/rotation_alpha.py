@@ -84,7 +84,7 @@ Valuation RollComp）截面 rank 等权合成作为个股 alpha 信号源，在�
   2026-08-31 信号改为桶alpha的过去1年时序分位数（消除静态风格暴露，
              捕捉各腿alpha边际变化；权重=等权+tilt×(分位-0.5)×2）
 
-Author: Fucheng Dou
+Author: anonymous quant PM
 日期：2026-08-31
 """
 
