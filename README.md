@@ -131,18 +131,6 @@ The bottom panel is the model's core evidence: **conditioned on below-MA entry, 
 
 Net CAGR **18.6%** over 21.8 years, Sharpe 0.82, MaxDD −35%. Costs eat 5.2pp/yr (gross 24.4%) — the full fee drag, turnover and limit-constraint statistics are documented in the model docstring, not hidden. Weakness: concentrated two-asset book carries full crash exposure (2008, 2015 mid-year); it is a return engine, the complement of the annual-MA rule's drawdown control.
 
-<details>
-<summary>Rate Z-score chart</summary>
-
-![Rate](results/rate_rotation_nav.png)
-</details>
-
-<details>
-<summary>Annual-MA statistics table</summary>
-
-![AnnualMA](results/annual_ma_table.png)
-</details>
-
 ---
 
 > **Disclaimer:** Historical backtests on total-return indices; not a guarantee of future returns. Every model documents its own failure modes inline.
