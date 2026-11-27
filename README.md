@@ -14,50 +14,49 @@
 
 # Block 1 · Asset Allocation
 
-Tactical momentum overlay vs fixed all-weather weights (30Y CGB 30% / gold 15% / 10Y CGB 10% / equity styles 25% / commodities 25%), ETF universe, monthly rebalance.
+Multi-asset rotation composite vs fixed weights on a 7-asset universe (CN dividend-low-vol 10 / 30Y CGB 50 / US 20Y Treasuries 10 / NASDAQ 100 10 / CU-Fe-soymeal basket 10 / CNY gold 10), total-return series, monthly rebalance.
 
-**New (Nov 2026): modular leg architecture** — the allocation layer is refactored into one-file-per-model legs sharing a common data layer (`allocation/common.py`), mirroring how timing models are organized:
+**The composite (production weights since Nov 2026):**
 
-| Leg | Signal | Behavior |
-|---|---|---|
-| `momentum` | 6M Sharpe > 0 | Hold asset when risk-adjusted momentum positive |
-| `canary` | MSCI-EM + 30Y bond 6M return score (0/1/2) | Risk assets full / half / zero; bonds unmodulated |
-| `dual_momentum` | 6M Sharpe top-2 & > 0 | Concentrated two-asset book |
-| `econ_cycle` | 6-stage cycle mapping | Stage-driven asset switches |
-| `us_rate_inflation` | US 10Y Z-score × CPI regime | Style tilts by rate/inflation regime |
-| `valuation` | Equity-bond spread Z-score | Risk-on/off gating at ±1.2σ |
+| Leg | Weight | Signal | Behavior |
+|---|---:|---|---|
+| `momentum` | 0.45 | 6M Sharpe > 0 | Hold asset when risk-adjusted momentum positive |
+| `dual_momentum` (self-built, net of costs) | 0.10 | 25-day regression momentum, top-2 | Concentrated two-asset book, cash fallback |
+| `valuation` | 0.35 | Equity-bond spread Z-score | Risk-on/off gating at ±1.2σ |
+| `carry` | 0.10 | Cross-asset carry (dividend yield / bond yield / futures curve) top-2 | Harvest the positive carry stream |
 
-Plus two benchmarks: fixed-weight (all-weather) and risk-parity. Legs verified tick-for-tick against the single-file reference implementations; the modular pack reproduces their monthly returns exactly.
+Same data layer (`allocation/common.py`) also carries `canary` (MSCI-EM + 30Y bond score), `econ_cycle` (6-stage mapping) and `us_rate_inflation` (US 10Y Z-score × CPI regime) as standalone legs; the four above form the live composite. Legs verified tick-for-tick against the single-file reference implementations.
 
-### Annual Returns
+### Rotation vs Fixed — Annual Returns
 
-| Year | Fixed-weight | Tactical overlay | Tactical MaxDD |
-|---:|---:|---:|---:|
-| 2014 | +0.7% | **+3.3%** | −11.0% |
-| 2015 | +3.7% | **+111.3%** | −28.2% |
-| 2016 | +2.3% | **+8.0%** | −15.4% |
-| 2017 | +0.7% | **+9.0%** | −9.0% |
-| 2018 | +0.1% | **+8.3%** | −15.6% |
-| 2019 | +7.6% | **+52.8%** | −7.1% |
-| 2020 | +10.5% | **+44.4%** | −32.3% |
-| 2021 | +2.2% | −10.9% | −27.1% |
-| 2022 | +1.1% | **+26.1%** | −21.6% |
-| 2023 | +6.4% | **+7.2%** | −13.9% |
-| 2024 | +16.9% | +7.6% | −15.5% |
-| 2025 | +12.0% | **+39.0%** | −18.9% |
-| **CAGR 11.8y** | 5.4% | **22.7%** | — |
-| **Vol / Sharpe** | 4.3% / 1.26 | 21.3% / 1.06 | — |
-| **MaxDD** | **−4.6%** | −32.3% | — |
+Backtest 2005-02 ~ 2026-10 (261 months):
 
-Tactical wins 10 of 12 years; fixed book wins on risk-adjusted terms — complements, not substitutes.
+| Year | Fixed-weight | Rotation | Year | Fixed-weight | Rotation |
+|---:|---:|---:|---:|---:|---:|
+| 2005 | +12.9% | **+13.3%** | 2016 | +10.1% | **+15.2%** |
+| 2006 | +13.9% | **+18.6%** | 2017 | +3.1% | **+7.1%** |
+| 2007 | +20.7% | **+35.6%** | 2018 | +6.4% | +3.4% |
+| 2008 | −3.6% | **+2.2%** | 2019 | +14.3% | +14.0% |
+| 2009 | +19.4% | **+29.5%** | 2020 | +14.6% | **+21.8%** |
+| 2010 | +9.0% | +4.1% | 2021 | +8.5% | +7.4% |
+| 2011 | +4.8% | **+8.2%** | 2022 | +0.3% | **+5.2%** |
+| 2012 | +6.5% | +5.6% | 2023 | +15.4% | +14.7% |
+| 2013 | −4.1% | **+4.0%** | 2024 | +17.0% | +12.8% |
+| 2014 | +19.2% | **+22.3%** | 2025 | +7.0% | **+12.7%** |
+| 2015 | +6.4% | **+11.7%** | 2026 YTD | +5.1% | **+8.7%** |
+| | | | **CAGR 21.8y** | 9.3% | **12.5%** |
+| | | | **Vol / Sharpe** | 5.4% / 1.71 | **6.3% / 1.99** |
+| | | | **MaxDD** | −10.9% | **−6.7%** |
 
-### Historical Drawdown
+**Rotation wins 15 of 22 years, +3.2 pct/yr CAGR excess, Sharpe 1.99 vs 1.71, and the worst drawdown is 4.2 pct shallower (−6.7% vs −10.9%)** — higher return *and* lower tail risk, which is the evidence the rotation overlay is effective, not just a risk-trade.
 
-![Allocation Drawdown](results/allocation_drawdown.png)
+### Cumulative NAV & Annual Bars
 
-### Cumulative NAV
+![Rotation vs Fixed NAV](results/rotation_vs_fixed_nav.png)
 
-![Allocation NAV](results/allocation_layer_nav.png)
+### Drawdown
+
+![Rotation vs Fixed Drawdown](results/rotation_vs_fixed_drawdown.png)
 
 ---
 
