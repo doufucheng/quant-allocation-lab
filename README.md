@@ -62,33 +62,43 @@ Backtest 2005-02 ~ 2026-10 (261 months):
 
 # Block 2 · Smart Beta Style Rotation
 
-Dividend / Growth / Quality / Value legs rotated by 12-month momentum, monthly. 20.5 years.
+Four smart-beta index legs — CN dividend-low-vol TR / Growth 100 / CSI Quality TR / Value 100R TR — rotated monthly across 4 style legs (equal-weight base 2005-2026 CAGR 17.95%). Signal family tested under a unified net-of-fees protocol (0.3% one-way):
 
-### Annual Returns
+| Model | Signal | Verdict (net excess vs equal-weight) |
+|---|---|---|
+| **`rotation_comb` (final)** | momentum + valuation + crowding | **+2.97%/yr, t=2.96** — the production model |
+| `rotation_pair` | value-growth spread hard switch + crowding | +2.74%/yr — orthogonal 2-leg companion (corr −0.07) |
+| `rotation_mom` | 12M excess momentum | +1.78%/yr — effective |
+| `rotation_val` | PE 60M percentile | +0.74%/yr — marginal |
+| `rotation_pring` | Pring 6-phase | negative net — demoted to cycle state label |
+| `rotation_rate` | US 10Y 3-regime | negative net — demoted to defensive label |
+| `rotation_alpha` / `rotation_crowd` | stock alpha score / spread | archived / monitors crowding |
 
-| Year | Equal-weight | Rotation | Year | Equal-weight | Rotation |
+### Rotation Comb vs Equal-Weight — Annual Returns
+
+Comb = 12M excess-momentum z + PE 60M percentile (tilt 0.15); crowding score > 1.5 halves the leg weight. Net of 0.3% one-way monthly costs. Backtest 2014-02 ~ 2026-10 (153 months):
+
+| Year | Equal-weight | Rotation comb | Year | Equal-weight | Rotation comb |
 |---:|---:|---:|---:|---:|---:|
-| 2006 | +88.9% | **+93.9%** | 2017 | +31.5% | **+39.0%** |
-| 2007 | +185.1% | +164.3% | 2018 | −21.8% | **−18.5%** |
-| 2008 | −59.1% | **−58.9%** | 2019 | +40.3% | +40.2% |
-| 2009 | +95.8% | +82.2% | 2020 | +24.1% | **+41.4%** |
-| 2010 | +2.4% | **+6.2%** | 2021 | +19.6% | **+24.2%** |
-| 2011 | −21.9% | **−19.0%** | 2022 | −5.5% | −6.5% |
-| 2012 | +10.7% | +9.9% | 2023 | +0.2% | **+8.4%** |
-| 2013 | +11.1% | **+14.4%** | 2024 | +27.7% | +24.4% |
-| 2014 | +54.7% | **+60.5%** | 2025 | +26.7% | **+36.1%** |
-| 2015 | +21.4% | +13.8% | 2026 YTD | +9.8% | **+16.5%** |
-| 2016 | +5.2% | +5.0% | **CAGR 20.5y** | 18.3% | **20.5%** |
+| 2014 | +41.7% | +39.4% | 2021 | +14.4% | **+20.4%** |
+| 2015 | +28.1% | **+36.5%** | 2022 | −12.4% | −12.8% |
+| 2016 | −1.0% | −2.5% | 2023 | −5.2% | **−2.4%** |
+| 2017 | +26.2% | **+32.0%** | 2024 | +19.2% | +18.8% |
+| 2018 | −14.6% | **−12.7%** | 2025 | +21.7% | **+28.8%** |
+| 2019 | +31.8% | +30.5% | 2026 YTD | +2.6% | **+7.2%** |
+| 2020 | +14.8% | **+17.9%** | **CAGR 12.8y** | 11.8% | **14.4%** |
+| | | | **Vol / Sharpe** | 18.1% / 0.65 | **19.2% / 0.75** |
+| | | | **MaxDD** | −31.1% | −32.2% |
 
-Rotation wins 13 of 21 years; wins concentrate post-2016 (institutional era).
+Comb wins 8 of 13 years, **+2.6 pct/yr CAGR excess net of fees (t=2.50, 58% winning months)**. Biggest wins land where crowding gating bites: 2015 (growth bubble) and 2021 (Moutai-style cluster) — +8.3 and +6.0 pct excess. The 4-leg cross-section is small, so every surviving signal is a classic prior (12M momentum, valuation percentile), not a mined one; 23 candidate signals failed admission and are archived with failure modes.
 
-### Historical Drawdown
+### Cumulative NAV & Annual Bars
 
-![Rotation Drawdown](results/rotation_drawdown.png)
+![Smart Beta Comb NAV](results/smartbeta_comb_nav.png)
 
-### Cumulative NAV & Excess
+### Drawdown
 
-![Rotation NAV](results/smartbeta_layer_nav.png)
+![Smart Beta Comb Drawdown](results/smartbeta_comb_drawdown.png)
 
 ---
 
