@@ -108,12 +108,28 @@ Supporting single-asset timing models, each self-contained with methodology, bac
 
 | Model | Idea | Key stat |
 |---|---|---|
-| Annual-MA dividend rule | Buy below 250-day MA | **94.9%** 1Y win rate, avg +16.8% (514 samples) |
-| Dual momentum (asset) | Absolute + relative momentum, cash fallback | CAGR 22.7% gross / 16.5–18.9% net |
+| **Annual-MA dividend rule** | Buy below 246-day MA, hold 242 days | **94.9%** 1Y win rate, avg +16.8% (514 samples) |
+| **Dual momentum (asset)** | 25-day regression momentum, top-2, cash fallback | **18.6%** net CAGR, 0.82 Sharpe (2005-2026) |
 | US 10Y rate Z-score | 3-regime style switch | +0.4%/yr excess; failure modes documented |
 | Gold valuation | Price vs 5Y valuation band | Entry/exit discipline |
 | LPPLS | Log-periodic bubble detection | Regime flagging |
 | Bond futures timing | Trend filter on CGB futures | — |
+
+### Timing model 1 · Annual-MA dividend rule
+
+CSI dividend-low-vol total-return index, 2015-12 ~ 2026-11. Rule: close below the 246-day average triggers a buy at next close, held 242 trading days; triggers inside a hold are absorbed, blocks re-arm on expiry.
+
+![Annual-MA timing](results/timing_annual_ma.png)
+
+The bottom panel is the model's core evidence: **conditioned on below-MA entry, the forward 1Y win rate is 94.9% (avg +16.8%, n=514) vs 81.0% (avg +8.5%) for all days.** The honest trade-off on this index: total CAGR 6.1% vs 9.4% buy-and-hold (a secular bull with only 58% time-in-market), but the worst drawdown halves, −24% vs −42% — timing here is a drawdown-control device, not a return enhancer. Failure mode: shallow whipsaw dips re-arm blocks at poor prices; documented inline.
+
+### Timing model 2 · Dual momentum (13-asset pool)
+
+25-day log-price regression momentum × R², top-2 positive-score assets with cash fallback; T+1 close execution, 0.05% one-way costs, limit-up/down deferral. 2005-01 ~ 2026-11.
+
+![Dual momentum](results/timing_dual_momentum.png)
+
+Net CAGR **18.6%** over 21.8 years, Sharpe 0.82, MaxDD −35%. Costs eat 5.2pp/yr (gross 24.4%) — the full fee drag, turnover and limit-constraint statistics are documented in the model docstring, not hidden. Weakness: concentrated two-asset book carries full crash exposure (2008, 2015 mid-year); it is a return engine, the complement of the annual-MA rule's drawdown control.
 
 <details>
 <summary>Rate Z-score chart</summary>
@@ -122,15 +138,9 @@ Supporting single-asset timing models, each self-contained with methodology, bac
 </details>
 
 <details>
-<summary>Annual-MA table</summary>
+<summary>Annual-MA statistics table</summary>
 
 ![AnnualMA](results/annual_ma_table.png)
-</details>
-
-<details>
-<summary>Dual momentum NAV</summary>
-
-![DualMomentum](results/dual_momentum_nav.png)
 </details>
 
 ---
